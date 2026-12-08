@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>育休給付・出生後休業支援・時短給付 手取りチェッカー</title>
+<meta name="description" content="育児休業給付・出生後休業支援給付・育児時短就業給付と賞与の社会保険料免除を試算する無料ツール">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>産後・育休・時短 実質手取り＆上限・賞与免除トラップ防衛チェッカー</h1>
+  <p class="note">プリセット値・率はすべて <span class="badge">参考目安（2026年12月時点・令和8年8月改定基準）</span> です。手入力で上書きできます。</p>
+</header>
+<main>
+  <section>
+    <h2>基本プロファイル</h2>
+    <label class="f"><span>休業開始前6か月の平均月給（円）</span><input type="number" id="salary" min="0" step="1000" inputmode="numeric"></label>
+    <label class="f"><span>通常時の手取り率（%）</span><input type="number" id="takeRate" min="0" max="100" step="0.1" inputmode="decimal"></label>
+    <label class="f"><span>想定賞与額（円）</span><input type="number" id="bonus" min="0" step="10000" inputmode="numeric"></label>
+    <label class="f"><span>賞与の社会保険料率（%・参考目安）</span><input type="number" id="bonusRate" min="0" max="100" step="0.1" inputmode="decimal"></label>
+  </section>
+  <section>
+    <h2>出生後休業支援（産後〜8週）</h2>
+    <label class="f"><span>本人の育休取得日数（日）</span><input type="number" id="days" min="0" step="1" inputmode="numeric"></label>
+    <label class="f"><span>配偶者の取得状況</span>
+      <select id="spouse">
+        <option value="ok">14日以上取得</option>
+        <option value="short">14日未満</option>
+        <option value="exception">例外該当（専業主婦(夫)・自営業・ひとり親等）</option>
+      </select></label>
+    <label class="f"><span>休業期間中の就労賃金（円）</span><input type="number" id="workWage" min="0" step="1000" inputmode="numeric"></label>
+  </section>
+  <section>
+    <h2>育休期間・賞与月</h2>
+    <label class="f"><span>育休取得月数（1〜24）</span><input type="number" id="months" min="1" max="24" step="1" inputmode="numeric"></label>
+    <label class="f"><span>賞与月の育休取得形態</span>
+      <select id="bonusMode">
+        <option value="long">末日を含む連続1か月超</option>
+        <option value="short">末日を含む1か月以下・14日のみ</option>
+        <option value="none">賞与月と重ならない</option>
+      </select></label>
+  </section>
+  <section>
+    <h2>復帰後「時短勤務」シミュレーション</h2>
+    <label class="f"><span>時短後の月給（円）</span><input type="number" id="shortSalary" min="0" step="1000" inputmode="numeric"></label>
+    <label class="f"><span>時短中の手取り率（%）</span><input type="number" id="shortTakeRate" min="0" max="100" step="0.1" inputmode="decimal"></label>
+  </section>
+
+  <section id="result">
+    <h2>3フェーズ比較</h2>
+    <h3>Phase 1：最初の28日間</h3><p id="p1"></p>
+    <h3>Phase 2：〜180日目 / 181日目〜</h3><p id="p2"></p>
+    <h3>Phase 3：時短復帰 vs フルタイム復帰</h3><p id="p3"></p>
+    <h3>賞与の社会保険料</h3><p id="bonusOut"></p>
+  </section>
+  <section>
+    <h2>トラップ自動アラート</h2>
+    <div id="alerts"></div>
+  </section>
+  <section>
+    <h2>申請・手続き防衛チェックリスト</h2>
+    <textarea id="checklist" rows="9" readonly></textarea>
+    <button type="button" id="copy">1クリックでコピー</button> <span id="copyMsg"></span>
+  </section>
+  <p><button type="button" id="reset">入力を初期値に戻す</button></p>
+</main>
+<footer>
+  <p class="disclaimer">免責：本ツールは参考目安の試算です。支給額は雇用形態・賃金・就労状況・加入健保・自治体等により異なり、実際の支給可否・金額はハローワーク・勤務先・年金事務所の判断によります。上限額等は令和8年8月1日改定の公表値に基づく2026年12月時点の目安です。入力内容はブラウザ内（localStorage）にのみ保存され、外部へ送信されません。</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
